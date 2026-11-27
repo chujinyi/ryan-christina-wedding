@@ -128,8 +128,62 @@ h2,h3{letter-spacing:-.045em}
 footer{flex-wrap:wrap;gap:6px}
 @media(max-width:760px){.family-letter{font-size:1.05rem}.names{font-size:1.12rem}.families p{line-height:1.95}.letter{padding-inline:18px}.cover-text h1{margin-top:0}}
 @media(max-width:350px){.names{font-size:1rem}}
+
+/* Keep the starlight in the paper margins, behind the invitation. */
+body { isolation: isolate; }
+.starlight {
+  --gutter: max(46px, calc((100% - 1090px) / 2 - 5px));
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.starlight i {
+  position: absolute;
+  top: var(--y);
+  left: calc(var(--gutter) * var(--x) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  background: #bb9250;
+  opacity: .37;
+  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 38%);
+}
+.starlight i:nth-child(even) {
+  left: auto;
+  right: calc(var(--gutter) * var(--x) - var(--size) / 2);
+}
+.starlight .glint {
+  border-radius: 50%;
+  clip-path: none;
+  background: #b8945f;
+}
+@media (max-width: 760px) {
+  .starlight { --gutter: 17px; }
+}
+@keyframes starlight-glimmer {
+  0%, 100% { opacity: .16; transform: translateY(3px) scale(.78); }
+  50% { opacity: .66; transform: translateY(-3px) scale(1); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .starlight i { animation: starlight-glimmer var(--period) ease-in-out var(--delay) infinite; }
+}
+@media print {
+  .starlight { display: none; }
+}
 </style></head>
-<body><a class="skip" href="#letter">편지로 건너뛰기</a><header class="mast"><div class="mast-inner"><a class="monogram" href="#top" aria-label="청첩장 첫 화면">R<span>&amp;</span>C</a><span class="mast-type">WEDDING POST</span><button id="music" class="music" aria-pressed="false" aria-label="배경음악 재생"><span aria-hidden="true">♫</span> 음악 <span class="music-state">켜기</span></button></div></header>
+<body>
+<div class="starlight" aria-hidden="true">
+  <i style="--y:14%; --x:.48; --size:8px; --period:8s; --delay:-3s"></i>
+  <i class="glint" style="--y:9%; --x:.73; --size:3px; --period:9s; --delay:-2s"></i>
+  <i class="glint" style="--y:36%; --x:.76; --size:3px; --period:7s; --delay:-1s"></i>
+  <i style="--y:29%; --x:.55; --size:9px; --period:10s; --delay:-5s"></i>
+  <i style="--y:65%; --x:.65; --size:7px; --period:9s; --delay:-6s"></i>
+  <i class="glint" style="--y:57%; --x:.37; --size:3px; --period:8s; --delay:-4s"></i>
+  <i class="glint" style="--y:88%; --x:.35; --size:3px; --period:10s; --delay:-7s"></i>
+  <i style="--y:83%; --x:.71; --size:8px; --period:7s; --delay:-2s"></i>
+</div>
+<a class="skip" href="#letter">편지로 건너뛰기</a><header class="mast"><div class="mast-inner"><a class="monogram" href="#top" aria-label="청첩장 첫 화면">R<span>&amp;</span>C</a><span class="mast-type">WEDDING POST</span><button id="music" class="music" aria-pressed="false" aria-label="배경음악 재생"><span aria-hidden="true">♫</span> 음악 <span class="music-state">켜기</span></button></div></header>
 <main id="top"><section class="hero wrap" aria-labelledby="title"><div class="cover-text"><h1 id="title" lang="en">Ryan <span>&amp;</span> Christina</h1><p class="names"><b>윤지윤(Ryan)</b> <span>·</span> <b>유하연(Christina)</b></p><p class="lead">두 사람의 결혼 소식을 전합니다.</p><div class="cover-date"><strong>2026<span>.</span>12<span>.</span>21</strong><small>시애틀 시간 오후 4시</small></div></div>
 <div class="postcard"><div class="photo-frame"><img id="cover-photo" fetchpriority="high" width="1536" height="1024" src="wedding-ring-detail.webp" alt="반지가 빛나는 두 사람이 맞잡은 손"></div><div class="photo-note"><span lang="en">With love, R &amp; C</span></div></div></section>
 <nav class="toc" aria-label="청첩장 바로가기"><div class="wrap"><a href="#letter">가족의 인사</a><a href="#ceremony">예식 안내</a><a href="#album">사진첩</a><a href="#groom-account">마음 전하실 곳</a></div></nav>
