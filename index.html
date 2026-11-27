@@ -129,63 +129,86 @@ footer{flex-wrap:wrap;gap:6px}
 @media(max-width:760px){.family-letter{font-size:1.05rem}.names{font-size:1.12rem}.families p{line-height:1.95}.letter{padding-inline:18px}.cover-text h1{margin-top:0}}
 @media(max-width:350px){.names{font-size:1rem}}
 
-/* Keep the starlight in the paper margins, behind the invitation. */
-body { isolation: isolate; }
+/* The outer lights stay in the margins. A small cluster frames the ring photo. */
 .starlight {
   --gutter: max(46px, calc((100% - 1090px) / 2 - 5px));
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 1;
+  pointer-events: none;
   overflow: hidden;
+}
+.starlight i, .photo-glints i {
+  position: absolute;
+  display: block;
+  width: var(--size);
+  height: var(--size);
+  opacity: .85;
   pointer-events: none;
 }
 .starlight i {
-  position: absolute;
   top: var(--y);
   left: calc(var(--gutter) * var(--x) - var(--size) / 2);
-  width: var(--size);
-  height: var(--size);
-  background: #bb9250;
-  opacity: .37;
-  clip-path: polygon(50% 0, 60% 38%, 100% 50%, 60% 60%, 50% 100%, 40% 60%, 0 50%, 40% 38%);
 }
 .starlight i:nth-child(even) {
   left: auto;
   right: calc(var(--gutter) * var(--x) - var(--size) / 2);
 }
-.starlight .glint {
+.starlight i::before, .photo-glints i::before {
+  content: "";
+  position: absolute;
+  inset: -38%;
   border-radius: 50%;
-  clip-path: none;
-  background: #b8945f;
+  background: radial-gradient(ellipse, #f3ce86a8 0%, #edc16c42 30%, transparent 70%);
 }
+.starlight i::after, .photo-glints i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, #fff4cb 0 8%, #d1a04f 27%, #a77738 74%);
+  clip-path: polygon(50% 0, 61% 36%, 100% 50%, 63% 60%, 50% 100%, 38% 63%, 0 50%, 38% 39%);
+}
+.photo-glints {
+  display: block;
+  position: relative;
+  flex: 0 0 72px;
+  align-self: stretch;
+  margin-inline-end: 3%;
+  pointer-events: none;
+}
+.photo-glints i { left: var(--x); top: var(--y); }
 @media (max-width: 760px) {
-  .starlight { --gutter: 17px; }
+  .starlight { --gutter: 22px; }
 }
 @keyframes starlight-glimmer {
-  0%, 100% { opacity: .16; transform: translateY(3px) scale(.78); }
-  50% { opacity: .66; transform: translateY(-3px) scale(1); }
+  0%, 100% { opacity: .56; transform: translateY(2px) scale(.86); }
+  50% { opacity: .98; transform: translateY(-2px) scale(1.06); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .starlight i { animation: starlight-glimmer var(--period) ease-in-out var(--delay) infinite; }
+  .starlight i, .photo-glints i {
+    animation: starlight-glimmer var(--period) ease-in-out var(--delay) infinite;
+  }
 }
-@media print {
-  .starlight { display: none; }
-}
+@media print { .starlight, .photo-glints { display: none; } }
 </style></head>
 <body>
-<div class="starlight" aria-hidden="true">
-  <i style="--y:14%; --x:.48; --size:8px; --period:8s; --delay:-3s"></i>
-  <i class="glint" style="--y:9%; --x:.73; --size:3px; --period:9s; --delay:-2s"></i>
-  <i class="glint" style="--y:36%; --x:.76; --size:3px; --period:7s; --delay:-1s"></i>
-  <i style="--y:29%; --x:.55; --size:9px; --period:10s; --delay:-5s"></i>
-  <i style="--y:65%; --x:.65; --size:7px; --period:9s; --delay:-6s"></i>
-  <i class="glint" style="--y:57%; --x:.37; --size:3px; --period:8s; --delay:-4s"></i>
-  <i class="glint" style="--y:88%; --x:.35; --size:3px; --period:10s; --delay:-7s"></i>
-  <i style="--y:83%; --x:.71; --size:8px; --period:7s; --delay:-2s"></i>
-</div>
+<span class="starlight" aria-hidden="true">
+  <i style="--x:.57; --y:13%; --size:18px; --period:6s; --delay:-2s"></i>
+  <i style="--x:.64; --y:21%; --size:17px; --period:7s; --delay:-3s"></i>
+  <i style="--x:.65; --y:38%; --size:11px; --period:6s; --delay:-4s"></i>
+  <i style="--x:.51; --y:49%; --size:14px; --period:8s; --delay:-5s"></i>
+  <i style="--x:.62; --y:69%; --size:17px; --period:7s; --delay:-3s"></i>
+  <i style="--x:.65; --y:77%; --size:10px; --period:6s; --delay:-1s"></i>
+  <i style="--x:.48; --y:89%; --size:10px; --period:7s; --delay:-6s"></i>
+  <i style="--x:.62; --y:93%; --size:15px; --period:8s; --delay:-2s"></i>
+</span>
 <a class="skip" href="#letter">편지로 건너뛰기</a><header class="mast"><div class="mast-inner"><a class="monogram" href="#top" aria-label="청첩장 첫 화면">R<span>&amp;</span>C</a><span class="mast-type">WEDDING POST</span><button id="music" class="music" aria-pressed="false" aria-label="배경음악 재생"><span aria-hidden="true">♫</span> 음악 <span class="music-state">켜기</span></button></div></header>
 <main id="top"><section class="hero wrap" aria-labelledby="title"><div class="cover-text"><h1 id="title" lang="en">Ryan <span>&amp;</span> Christina</h1><p class="names"><b>윤지윤(Ryan)</b> <span>·</span> <b>유하연(Christina)</b></p><p class="lead">두 사람의 결혼 소식을 전합니다.</p><div class="cover-date"><strong>2026<span>.</span>12<span>.</span>21</strong><small>시애틀 시간 오후 4시</small></div></div>
-<div class="postcard"><div class="photo-frame"><img id="cover-photo" fetchpriority="high" width="1536" height="1024" src="wedding-ring-detail.webp" alt="반지가 빛나는 두 사람이 맞잡은 손"></div><div class="photo-note"><span lang="en">With love, R &amp; C</span></div></div></section>
+<div class="postcard"><div class="photo-frame"><img id="cover-photo" fetchpriority="high" width="1536" height="1024" src="wedding-ring-detail.webp" alt="반지가 빛나는 두 사람이 맞잡은 손"></div><div class="photo-note"><span lang="en">With love, R &amp; C</span><span class="photo-glints" aria-hidden="true">
+  <i style="--x:8%; --y:47%; --size:9px; --period:6s; --delay:-1s"></i>
+  <i style="--x:36%; --y:29%; --size:21px; --period:7s; --delay:-3s"></i>
+  <i style="--x:78%; --y:41%; --size:12px; --period:6s; --delay:-5s"></i>
+</span></div></div></section>
 <nav class="toc" aria-label="청첩장 바로가기"><div class="wrap"><a href="#letter">가족의 인사</a><a href="#ceremony">예식 안내</a><a href="#album">사진첩</a><a href="#groom-account">마음 전하실 곳</a></div></nav>
 <section class="letter" id="letter"><div class="ornament" aria-hidden="true">❦</div><p class="kicker">A LETTER FROM OUR FAMILY</p><h2>가족의 인사</h2><div class="family-letter"><p>평소 저희 가족에게 따뜻한 관심과 정을<br>보내주신 여러분께 깊이 감사드립니다</p><p>저희 아들 윤지윤(Ryan)과 유하연(Christina)이<br>부부의 인연을 맺게 되었습니다</p><p>예식은 미국 시애틀에서<br>양가 가족들과 함께 소규모로 진행합니다<br>직접 모시고 인사드리지 못하는 점<br>너그러이 양해해 주시기 바랍니다</p><p>멀리서나마 두 사람의 앞날을 축복해 주시면<br>그 마음을 소중히 간직하겠습니다</p><p>늘 건강하시고 가정에 평안이 함께하시기를 바랍니다</p><p class="parents-sign">윤희성 · 안정은 올림</p></div><div class="families"><p>윤희성 · 안정은<span>의 장남</span> <b>윤지윤</b> <em>Ryan</em></p><p>유재성 · 유 명<span>의 차녀</span> <b>유하연</b> <em>Christina</em></p></div></section>
 <section class="event-section" id="ceremony"><div class="wrap section-pad"><header class="section-title"><p class="kicker">THE CEREMONY</p><h2>예식 안내</h2></header><div class="event-grid"><div class="calendar"><div class="month"><span lang="en">December</span><small>2026</small></div><table aria-label="2026년 12월 예식 달력"><thead><tr><th scope="col">일</th><th scope="col">월</th><th scope="col">화</th><th scope="col">수</th><th scope="col">목</th><th scope="col">금</th><th scope="col">토</th></tr></thead><tbody><tr><td></td><td></td><td><span>1</span></td><td><span>2</span></td><td><span>3</span></td><td><span>4</span></td><td><span>5</span></td></tr><tr><td><span>6</span></td><td><span>7</span></td><td><span>8</span></td><td><span>9</span></td><td><span>10</span></td><td><span>11</span></td><td><span>12</span></td></tr><tr><td><span>13</span></td><td><span>14</span></td><td><span>15</span></td><td><span>16</span></td><td><span>17</span></td><td><span>18</span></td><td><span>19</span></td></tr><tr><td><span>20</span></td><td class="event" aria-label="21일 결혼식"><span>21</span></td><td><span>22</span></td><td><span>23</span></td><td><span>24</span></td><td><span>25</span></td><td><span>26</span></td></tr><tr><td><span>27</span></td><td><span>28</span></td><td><span>29</span></td><td><span>30</span></td><td><span>31</span></td><td></td><td></td></tr></tbody></table></div>
@@ -198,7 +221,7 @@ body { isolation: isolate; }
   <button class="pic" aria-label="강을 배경으로 함께한 가족사진 확대"><img src="p13.webp" width="1200" height="800" alt="강을 배경으로 함께한 가족사진" loading="lazy"></button>
 </div></section>
 <section id="groom-account" class="bank-section" aria-labelledby="bank-heading"><div class="bank-inner"><span class="bank-ornament" aria-hidden="true"></span><h2 id="bank-heading">마음 전하실 곳</h2><dl class="bank-list"><div><dt>은행</dt><dd>IBK기업은행</dd></div><div><dt>계좌번호</dt><dd class="account-number">010-6355-0799</dd></div><div><dt>예금주</dt><dd>안정은(Judy)</dd></div></dl></div></section></main><footer><span>윤지윤(Ryan) <i>&amp;</i> 유하연(Christina)</span><span>2026.12.21</span></footer>
-<audio id="wedding-track" preload="none" loop aria-label="Wildflower Oboe" src="wildflower-oboe.mp3"></audio><dialog id="viewer" aria-label="웨딩 사진 크게 보기"><div class="viewer-head"><span id="view-count" aria-live="polite"></span><button id="close-view" aria-label="사진 닫기">닫기 ×</button></div><div class="view-stage"><img id="full-photo" alt=""><button id="view-prev" class="slide-btn previous" aria-label="이전 사진"><i></i></button><button id="view-next" class="slide-btn next" aria-label="다음 사진"><i></i></button></div></dialog><script>"use strict";
+<audio id="wedding-track" preload="metadata" loop aria-label="Wildflower Oboe" src="wildflower-oboe.mp3"></audio><dialog id="viewer" aria-label="웨딩 사진 크게 보기"><div class="viewer-head"><span id="view-count" aria-live="polite"></span><button id="close-view" aria-label="사진 닫기">닫기 ×</button></div><div class="view-stage"><img id="full-photo" alt=""><button id="view-prev" class="slide-btn previous" aria-label="이전 사진"><i></i></button><button id="view-next" class="slide-btn next" aria-label="다음 사진"><i></i></button></div></dialog><script>"use strict";
 const el = id => document.getElementById(id);
 const gallery = document.querySelector(".gallery");
 const tiles = Array.from(gallery.querySelectorAll("button"));
@@ -242,19 +265,31 @@ track.volume = 0.55;
 function musicState() {
   const playing = !track.paused && !track.ended;
   musicButton.setAttribute("aria-pressed", String(playing));
-  musicButton.setAttribute("aria-label", "Wildflower Oboe " + (playing ? "일시정지" : "재생"));
+  musicButton.setAttribute("aria-label", playing ? "음악 끄기" : "음악 켜기");
   musicButton.querySelector(".music-state").textContent = playing ? "끄기" : "켜기";
 }
+function stopWaitingForTouch() {
+  document.removeEventListener("touchend", startOnInteraction, true);
+  document.removeEventListener("click", startOnInteraction, true);
+}
+function startMusic() {
+  track.play().catch(musicState);
+}
+function startOnInteraction(event) {
+  if (event.isTrusted && !musicButton.contains(event.target) && track.paused) startMusic();
+}
+document.addEventListener("touchend", startOnInteraction, {capture: true, passive: true});
+document.addEventListener("click", startOnInteraction, true);
+track.addEventListener("playing", stopWaitingForTouch);
 track.addEventListener("play", musicState);
 track.addEventListener("pause", musicState);
+track.addEventListener("error", musicState);
 musicButton.title = "Wildflower Oboe";
-musicButton.addEventListener("click", async () => {
-  if (!track.paused) { track.pause(); return; }
-  try { await track.play(); }
-  catch {
-    musicState();
-    musicButton.querySelector(".music-state").textContent = "다시 재생";
-  }
+musicButton.addEventListener("click", () => {
+  stopWaitingForTouch();
+  if (track.paused) startMusic();
+  else track.pause();
 });
 musicState();
+startMusic();
 </script></body></html>
