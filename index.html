@@ -191,24 +191,6 @@ footer{flex-wrap:wrap;gap:6px}
 }
 @media print { .starlight, .photo-glints { display: none; } }
 
-.music-entry {
-  position: absolute;
-  bottom: clamp(10px, 3%, 18px);
-  left: 50%;
-  transform: translateX(-50%);
-  min-height: 44px;
-  padding: 8px 19px;
-  border: 1px solid #b89e72;
-  border-radius: 24px;
-  background: #fffaf0;
-  color: #344537;
-  font-size: .94rem;
-  font-weight: 600;
-  white-space: nowrap;
-  box-shadow: 0 2px 9px #493a231a;
-}
-.music-entry span { margin-inline-end: 4px; color: #916b35; }
-@media print { .music-entry { display: none; } }
 </style></head>
 <body>
 <span class="starlight" aria-hidden="true">
@@ -223,10 +205,7 @@ footer{flex-wrap:wrap;gap:6px}
 </span>
 <a class="skip" href="#letter">편지로 건너뛰기</a><header class="mast"><div class="mast-inner"><a class="monogram" href="#top" aria-label="청첩장 첫 화면">R<span>&amp;</span>C</a><span class="mast-type">WEDDING POST</span><button id="music" class="music" aria-pressed="false" aria-label="배경음악 재생"><span aria-hidden="true">♫</span> 음악 <span class="music-state">켜기</span></button></div></header>
 <main id="top"><section class="hero wrap" aria-labelledby="title"><div class="cover-text"><h1 id="title" lang="en">Ryan <span>&amp;</span> Christina</h1><p class="names"><b>윤지윤(Ryan)</b> <span>·</span> <b>유하연(Christina)</b></p><p class="lead">두 사람의 결혼 소식을 전합니다.</p><div class="cover-date"><strong>2026<span>.</span>12<span>.</span>21</strong><small>시애틀 시간 오후 4시</small></div></div>
-<div class="postcard"><div class="photo-frame"><img id="cover-photo" fetchpriority="high" width="1536" height="1024" src="wedding-ring-detail.webp" alt="반지가 빛나는 두 사람이 맞잡은 손">
-<button id="music-entry" class="music-entry" type="button" hidden>
-  <span aria-hidden="true">♫</span> 음악과 함께 열기
-</button></div><div class="photo-note"><span lang="en">With love, R &amp; C</span><span class="photo-glints" aria-hidden="true">
+<div class="postcard"><div class="photo-frame"><img id="cover-photo" fetchpriority="high" width="1536" height="1024" src="wedding-ring-detail.webp" alt="반지가 빛나는 두 사람이 맞잡은 손"></div><div class="photo-note"><span lang="en">With love, R &amp; C</span><span class="photo-glints" aria-hidden="true">
   <i style="--x:8%; --y:47%; --size:9px; --period:6s; --delay:-1s"></i>
   <i style="--x:36%; --y:29%; --size:21px; --period:7s; --delay:-3s"></i>
   <i style="--x:78%; --y:41%; --size:12px; --period:6s; --delay:-5s"></i>
@@ -283,7 +262,6 @@ function addSwipe(node, move) {
 addSwipe(document.querySelector(".view-stage"), delta => displayPhoto(selected + delta));
 const track = el("wedding-track");
 const musicButton = el("music");
-const musicEntry = el("music-entry");
 track.volume = 0.55;
 function musicState() {
   const playing = !track.paused && !track.ended;
@@ -295,28 +273,16 @@ function stopWaitingForTouch() {
   document.removeEventListener("touchend", startOnInteraction, true);
   document.removeEventListener("click", startOnInteraction, true);
 }
-let playRequest = 0;
 function startMusic() {
-  const request = ++playRequest;
-  track.play().catch(error => {
-    if (request !== playRequest || !track.paused || error.name === "AbortError") return;
-    musicState();
-    musicEntry.hidden = false;
-  });
+  track.play().catch(musicState);
 }
 function startOnInteraction(event) {
-  if (!event.isTrusted || musicButton.contains(event.target) || musicEntry.contains(event.target)) return;
+  if (!event.isTrusted || musicButton.contains(event.target)) return;
   if (track.paused) startMusic();
 }
 document.addEventListener("touchend", startOnInteraction, {capture: true, passive: true});
 document.addEventListener("click", startOnInteraction, true);
-track.addEventListener("playing", () => {
-  stopWaitingForTouch();
-  if (document.activeElement === musicEntry) musicButton.focus({preventScroll: true});
-  musicEntry.hidden = true;
-  musicState();
-});
-musicEntry.addEventListener("click", startMusic);
+track.addEventListener("playing", stopWaitingForTouch);
 track.addEventListener("play", musicState);
 track.addEventListener("pause", musicState);
 track.addEventListener("error", musicState);
@@ -324,11 +290,7 @@ musicButton.title = "Wildflower Oboe";
 musicButton.addEventListener("click", () => {
   stopWaitingForTouch();
   if (track.paused) startMusic();
-  else {
-    ++playRequest;
-    musicEntry.hidden = true;
-    track.pause();
-  }
+  else track.pause();
 });
 musicState();
 startMusic();
